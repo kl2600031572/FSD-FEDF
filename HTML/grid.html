@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Layout</title>
+
+    <style>
+        
+        .container{
+            display:grid ;
+            background-color:blueviolet ;
+            grid-template-columns: auto auto auto;
+            gap: 20px;
+            padding: 10px;
+
+        }
+
+        .Item{
+            background-color: bisque;
+            padding: 20px;
+            justify-content: center;
+            color:black;
+            text-align: center;
+        }
+ 
+    </style>
+</head>
+<body>
+     <h1>Grid Example</h1>
+
+    <div class="container">
+
+        <div class="Item">item1</div>
+        <div class="Item">item2</div>
+        <div class="Item">item3</div>
+        <div class="Item">item4</div>
+        <div class="Item">item5</div>
+        <div class="Item">item6</div>
+
+
+    </div>
+</body>
+</html>
