@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore campus events and register for student activities.">
+    <meta name="theme-color" content="#173b67">
+    <title>CampusConnect | Student Activity Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="CampusConnect home">
+                Campus<span>Connect</span>
+            </a>
+
+            <p class="tagline">University Student Activity Portal</p>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#register">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <p class="eyebrow">Discover • Participate • Grow</p>
+                <h1>Make campus life memorable.</h1>
+                <p>Explore university events, discover student communities, and register for activities.</p>
+                <a class="button button-light" href="#events">Explore upcoming events</a>
+            </div>
+        </section>
+
+        <div class="container page-grid">
+            <div class="primary-content">
+                <section class="section-block" id="events">
+                    <p class="eyebrow">What’s happening</p>
+                    <h2>Upcoming events</h2>
+
+                    <div class="event-grid">
+                        <article class="event-card">
+                            <p class="event-type">Technology</p>
+                            <h3>Tech Innovation Day</h3>
+                            <p>Student project showcases, demonstrations, and technology talks.</p>
+                            <p class="event-meta">
+                                <time datetime="2026-12-05T10:00">5 December, 10:00 AM</time>
+                                · Seminar Hall
+                            </p>
+                            <a class="text-link" href="#register" data-event="Tech Innovation Day">
+                                Register for this event
+                            </a>
+                        </article>
+
+                        <article class="event-card">
+                            <p class="event-type">Culture</p>
+                            <h3>Campus Arts Festival</h3>
+                            <p>Enjoy music, dance, art displays, and student performances.</p>
+                            <p class="event-meta">
+                                <time datetime="2026-12-10T14:00">10 December, 2:00 PM</time>
+                                · Main Auditorium
+                            </p>
+                            <a class="text-link" href="#register" data-event="Campus Arts Festival">
+                                Register for this event
+                            </a>
+                        </article>
+
+                        <article class="event-card">
+                            <p class="event-type">Sports</p>
+                            <h3>Inter-College Sports Meet</h3>
+                            <p>Support student teams in a day of friendly competition.</p>
+                            <p class="event-meta">
+                                <time datetime="2026-12-15T09:00">15 December, 9:00 AM</time>
+                                · College Ground
+                            </p>
+                            <a class="text-link" href="#register" data-event="Inter-College Sports Meet">
+                                Register for this event
+                            </a>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section-block" id="activities">
+                    <p class="eyebrow">Find your community</p>
+                    <h2>Activity categories</h2>
+
+                    <div class="activity-grid">
+                        <article class="activity-card">
+                            <h3>Technical Clubs</h3>
+                            <p>Explore coding, robotics, electronics, and student projects.</p>
+                        </article>
+
+                        <article class="activity-card">
+                            <h3>Cultural Clubs</h3>
+                            <p>Join music, dance, theatre, art, and language activities.</p>
+                        </article>
+
+                        <article class="activity-card">
+                            <h3>Sports  Fitness</h3>
+                            <p>Take part in team sports, fitness sessions, and competitions.</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="notice-card" aria-labelledby="notice-title">
+                <h2 id="notice-title">Student notices</h2>
+                <ul>
+                    <li>Register early to reserve your place.</li>
+                    <li>Bring your student ID to campus events.</li>
+                    <li>Contact the Student Office if you need help.</li>
+                </ul>
+            </aside>
+        </div>
+
+        <section class="section-block container registration-section" id="register">
+            <p class="eyebrow">Join an activity</p>
+            <h2>Student registration</h2>
+            <p>Complete the form to register for a campus activity.</p>
+
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="full-name">Full name</label>
+                    <input id="full-name" name="fullName" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" required>
+                </div>
+
+                <fieldset>
+                    <legend>Choose your activity type</legend>
+                    <label class="choice-label">
+                        <input type="radio" name="activityType" value="Technical" required>
+                        Technical
+                    </label>
+                    <label class="choice-label">
+                        <input type="radio" name="activityType" value="Cultural">
+                        Cultural
+                    </label>
+                    <label class="choice-label">
+                        <input type="radio" name="activityType" value="Sports">
+                        Sports
+                    </label>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="event-choice">Choose an event</label>
+                    <select id="event-choice" name="eventChoice" required>
+                        <option value="">Select an event</option>
+                        <option value="Tech Innovation Day">Tech Innovation Day</option>
+                        <option value="Campus Arts Festival">Campus Arts Festival</option>
+                        <option value="Inter-College Sports Meet">Inter-College Sports Meet</option>
+                    </select>
+                </div>
+
+                <label class="choice-label">
+                    <input type="checkbox" name="confirmation" required>
+                    I confirm that the information above is correct.
+                </label>
+
+                <button type="submit">Submit registration</button>
+                <p id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p> 2026 CampusConnect Student Activity Portal</p>
+        </div>
+    </footer>
+</body>
+</html>

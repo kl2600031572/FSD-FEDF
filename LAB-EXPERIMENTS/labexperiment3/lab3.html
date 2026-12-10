@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite | Restaurant Discovery</title>
+
+    <style>
+        :root {
+            --primary: #e23744;
+            --primary-dark: #c42733;
+            --bg-body: #f8f9fa;
+            --bg-surface: #ffffff;
+            --text-main: #1c1c1c;
+            --text-muted: #595959;
+            --border-light: #e5e7eb;
+            --radius: 0.75rem;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.12);
+            --space-fluid: clamp(1rem, 2.5vw, 2rem);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #111;
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin-inline: auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .navbar {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.85rem;
+            padding-block: 1rem;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            color: var(--primary);
+            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .location-pill {
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: #fff1f2;
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 0.4rem 0.65rem;
+            border-radius: 0.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            background: #fff1f2;
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.65rem 1rem;
+            border: 0;
+            border-radius: 0.5rem;
+            background: var(--primary);
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: var(--primary-dark);
+        }
+
+        .button-secondary {
+            border: 1px solid var(--border-light);
+            background: white;
+            color: var(--text-main);
+        }
+
+        .button-secondary:hover {
+            background: #f3f4f6;
+            color: var(--text-main);
+        }
+
+        .hero {
+            padding-block: clamp(2rem, 6vw, 5rem);
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.15;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+        }
+
+        .section {
+            padding-block: var(--space-fluid);
+        }
+
+        .section-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+        }
+
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 1rem;
+            list-style: none;
+        }
+
+        .category-list a {
+            display: inline-block;
+            padding: 0.5rem 0.9rem;
+            border: 1px solid var(--border-light);
+            border-radius: 999px;
+            background: white;
+            text-decoration: none;
+        }
+
+        .category-list a:hover,
+        .category-list a:focus-visible {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .restaurant-card {
+            container-type: inline-size;
+            container-name: restaurant-card;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            background: var(--bg-surface);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .restaurant-visual {
+            display: grid;
+            min-height: 150px;
+            place-items: center;
+            background: #fff1f2;
+            font-size: 3.5rem;
+        }
+
+        .restaurant-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding: 1rem;
+        }
+
+        .restaurant-content h3 {
+            font-size: 1.15rem;
+        }
+
+        .restaurant-type,
+        .restaurant-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            color: #825b00;
+            font-weight: 700;
+        }
+
+        .restaurant-content .button {
+            margin-top: 0.5rem;
+        }
+
+        .offer {
+            margin-block: 2rem;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            background: #fff1f2;
+        }
+
+        .offer h2 {
+            margin-bottom: 0.4rem;
+            color: var(--primary-dark);
+        }
+
+        .site-footer {
+            margin-top: 2rem;
+            padding-block: 1.5rem;
+            background: #222;
+            color: white;
+            text-align: center;
+        }
+
+        @media (min-width: 600px) {
+            .navbar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .restaurant-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 992px) {
+            .restaurant-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @container restaurant-card (min-width: 460px) {
+            .restaurant-card-inner {
+                display: grid;
+                grid-template-columns: 130px 1fr;
+                min-height: 170px;
+            }
+
+            .restaurant-visual {
+                min-height: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="container navbar" aria-label="Main navigation">
+            <div class="brand-row">
+                <a class="brand-logo" href="#home">QuickBite</a>
+                <span class="location-pill">📍 Your location</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="#offers">Offers</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a class="button button-secondary" href="#restaurants">Sign in</a>
+                <a class="button" href="#restaurants">View restaurants</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="container hero">
+            <div class="hero-content">
+                <p class="eyebrow">Good food, close to you</p>
+                <h1>Find your next favourite meal.</h1>
+                <p>Discover local restaurants and explore popular dishes near your campus.</p>
+
+                <ul class="category-list" id="categories" aria-label="Food categories">
+                    <li><a href="#restaurants">All</a></li>
+                    <li><a href="#restaurants">Pizza</a></li>
+                    <li><a href="#restaurants">Burgers</a></li>
+                    <li><a href="#restaurants">Healthy</a></li>
+                    <li><a href="#restaurants">Desserts</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="container section" id="restaurants">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Popular near you</p>
+                    <h2>Featured restaurants</h2>
+                </div>
+                <p>Choose a restaurant to explore its menu.</p>
+            </div>
+
+            <div class="restaurant-grid">
+                <article class="restaurant-card">
+                    <div class="restaurant-card-inner">
+                        <div class="restaurant-visual" aria-hidden="true">🍕</div>
+                        <div class="restaurant-content">
+                            <h3>Campus Pizza Co.</h3>
+                            <p class="restaurant-type">Pizza · Italian</p>
+                            <p class="restaurant-meta"><span class="rating">★ 4.8</span> · 20–30 min</p>
+                            <a class="button" href="#offers">View menu</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="restaurant-card-inner">
+                        <div class="restaurant-visual" aria-hidden="true">🍔</div>
+                        <div class="restaurant-content">
+                            <h3>Grill House</h3>
+                            <p class="restaurant-type">Burgers · Fast food</p>
+                            <p class="restaurant-meta"><span class="rating">★ 4.6</span> · 15–25 min</p>
+                            <a class="button" href="#offers">View menu</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="restaurant-card-inner">
+                        <div class="restaurant-visual" aria-hidden="true">🥗</div>
+                        <div class="restaurant-content">
+                            <h3>Green Bowl</h3>
+                            <p class="restaurant-type">Salads · Healthy</p>
+                            <p class="restaurant-meta"><span class="rating">★ 4.7</span> · 20–30 min</p>
+                            <a class="button" href="#offers">View menu</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="restaurant-card-inner">
+                        <div class="restaurant-visual" aria-hidden="true">🍜</div>
+                        <div class="restaurant-content">
+                            <h3>Noodle Corner</h3>
+                            <p class="restaurant-type">Noodles · Asian</p>
+                            <p class="restaurant-meta"><span class="rating">★ 4.5</span> · 25–35 min</p>
+                            <a class="button" href="#offers">View menu</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="restaurant-card-inner">
+                        <div class="restaurant-visual" aria-hidden="true">🌮</div>
+                        <div class="restaurant-content">
+                            <h3>Street Taco</h3>
+                            <p class="restaurant-type">Mexican · Wraps</p>
+                            <p class="restaurant-meta"><span class="rating">★ 4.4</span> · 20–30 min</p>
+                            <a class="button" href="#offers">View menu</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="restaurant-card-inner">
+                        <div class="restaurant-visual" aria-hidden="true">🍰</div>
+                        <div class="restaurant-content">
+                            <h3>Sweet Treats</h3>
+                            <p class="restaurant-type">Desserts · Bakery</p>
+                            <p class="restaurant-meta"><span class="rating">★ 4.9</span> · 15–25 min</p>
+                            <a class="button" href="#offers">View menu</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="offer" id="offers">
+                <h2>Student offer</h2>
+                <p>Ask participating restaurants about student discounts when you order.</p>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 QuickBite Restaurant Discovery</p>
+        </div>
+    </footer>
+</body>
+</html>

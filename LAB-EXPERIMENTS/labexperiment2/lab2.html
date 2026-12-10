@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apex Care Hospital services, doctors, and appointment booking.">
+    <title>Apex Care Hospital | Patient Appointment Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: #1a202c;
+            font-family: system-ui, Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: 1rem;
+            z-index: 10;
+            padding: 0.75rem 1rem;
+            background: #005fcc;
+            color: white;
+        }
+
+        .skip-link:focus {
+            left: 1rem;
+        }
+
+        header,
+        main,
+        footer {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        header {
+            border-bottom: 1px solid #cbd5e0;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            color: #0b5ed7;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        article {
+            padding: 1rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+        }
+
+        fieldset {
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+        }
+
+        legend {
+            padding: 0 0.5rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #718096;
+            border-radius: 4px;
+            font: inherit;
+        }
+
+        .help-text {
+            margin-top: 0.25rem;
+            color: #4a5568;
+            font-size: 0.875rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: 0;
+            border-radius: 4px;
+            background: #0b5ed7;
+            color: white;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #094db1;
+        }
+
+        #form-status {
+            min-height: 1.5em;
+            font-weight: 600;
+        }
+
+        footer {
+            border-top: 1px solid #cbd5e0;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+        <h1>Apex Care Multi-Specialty Hospital</h1>
+        <p>24/7 Emergency and Outpatient Clinical Care</p>
+
+        <nav aria-label="Primary Navigation">
+            <ul>
+                <li><a href="#services">Hospital Services</a></li>
+                <li><a href="#doctors">Our Doctors</a></li>
+                <li><a href="#appointment">Book Appointment</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section id="services" aria-labelledby="services-heading">
+            <h2 id="services-heading">Hospital Services</h2>
+
+            <div class="grid">
+                <article>
+                    <h3>Cardiology and Heart Care</h3>
+                    <p>Heart health checks, diagnostics, and specialist consultations.</p>
+                </article>
+
+                <article>
+                    <h3>Paediatrics</h3>
+                    <p>Medical care and health guidance for children and families.</p>
+                </article>
+
+                <article>
+                    <h3>Orthopaedics</h3>
+                    <p>Assessment and treatment for bones, joints, and mobility.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="doctors" aria-labelledby="doctors-heading">
+            <h2 id="doctors-heading">Our Doctors</h2>
+
+            <div class="grid">
+                <article>
+                    <h3>Dr. Ananya Rao</h3>
+                    <p>Cardiology</p>
+                </article>
+
+                <article>
+                    <h3>Dr. Kiran Kumar</h3>
+                    <p>Paediatrics</p>
+                </article>
+
+                <article>
+                    <h3>Dr. Meera Shah</h3>
+                    <p>Orthopaedics</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="appointment" aria-labelledby="appointment-heading">
+            <h2 id="appointment-heading">Book an Appointment</h2>
+
+            <form id="appointment-form">
+                <fieldset>
+                    <legend>Patient information</legend>
+
+                    <div class="form-group">
+                        <label for="patient-name">Full name</label>
+                        <input id="patient-name" name="patientName" type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patient-email">Email address</label>
+                        <input id="patient-email" name="email" type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patient-phone">Phone number</label>
+                        <input
+                            id="patient-phone"
+                            name="phone"
+                            type="tel"
+                            pattern="[0-9]{10}"
+                            aria-describedby="phone-help"
+                            required
+                        >
+                        <small class="help-text" id="phone-help">
+                            Enter a 10-digit phone number.
+                        </small>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Consultation details</legend>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" name="department" required>
+                            <option value="">Choose a department</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Paediatrics">Paediatrics</option>
+                            <option value="Orthopaedics">Orthopaedics</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointment-date">Preferred date</label>
+                        <input id="appointment-date" name="date" type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointment-time">Preferred time</label>
+                        <input id="appointment-time" name="time" type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Reason for appointment</label>
+                        <textarea id="reason" name="reason" rows="4"></textarea>
+                    </div>
+                </fieldset>
+
+                <button type="submit">Request Appointment</button>
+                <p id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <h2>Contact</h2>
+        <p>Apex Care Hospital · Phone: 555-0100 · Email: appointments@example.com</p>
+    </footer>
+
+    <script>
+        const appointmentForm = document.querySelector("#appointment-form");
+        const formStatus = document.querySelector("#form-status");
+
+        appointmentForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!appointmentForm.checkValidity()) {
+                appointmentForm.reportValidity();
+                return;
+            }
+
+            formStatus.textContent =
+                "Your demo appointment request has been recorded.";
+            appointmentForm.reset();
+        });
+    </script>
+</body>
+</html>
