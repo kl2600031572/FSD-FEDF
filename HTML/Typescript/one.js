@@ -1,0 +1,11 @@
+"use strict";
+let studentName = "Dhanush";
+let age = 18;
+let isStudent = true;
+let subjects = ["HTML", "CSS", "JavaScript"];
+let details = "Computer Science Student";
+console.log("Student Name:", studentName);
+console.log("Age:", age);
+console.log("Is Student:", isStudent);
+console.log("Subjects:", subjects);
+console.log("Details:", details);

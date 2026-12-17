@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+       <h2> Student Information </h2>
+
+       <script>
+
+            let jsonData = '{"id":101,"name":"Dhanu","age":18,"department":"CSE"}';
+
+            let student = JSON.parse(jsonData);
+
+            document.write("Student ID: " + student.id + "<br>");
+            document.write("Student Name: " + student.name + "<br>");
+            document.write("Student Age: " + student.age + "<br>");
+            document.write("Department: " + student.department);
+            
+       </script>
+
+</body>
+</html>
