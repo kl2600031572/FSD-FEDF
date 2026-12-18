@@ -1,79 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NETRA</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA Robot Monitoring System</title>
+    <link rel="stylesheet" href="style.css"
+</head>
+<body>
+    <!-- ================= HEADER SECTION ================= -->
+<!-- Contains project logo, navigation, system status and mission button -->
     <header class="topbar">
-      <!-- Project branding -->
-      <div class="brand">
-        <div class="brand-logo">N</div>
-        <div>
-          <h1>NETRA</h1>
-          <p>ROBOT MISSION CONTROL</p>
-        </div>
-      </div>
-
-      <!-- Navigation links to different dashboard sections -->
-      <nav>
+    <!-- Project branding -->
+ <div class="brand">
+ <div class="brand-logo">N</div>
+<div>
+    <h1>NETRA</h1>
+    <p>ROBOT MISSION CONTROL</p>
+  </div>
+</div>
+<!-- Navigation links to different dashboard sections -->
+        <nav>
         <a href="#dashboard">Dashboard</a>
         <a href="#fleet">Fleet</a>
         <a href="#telemetry">Telemetry</a>
         <a href="#alerts">Alerts</a>
-      </nav>
+        </nav>
+<!-- Displays system status and live clock -->
+    <div class="header-right">
+    <span class="online-dot"></span>
+    <span>SYSTEM ONLINE</span>
+    <strong id="clock">--:--:--</strong>
+    </div>
+<!-- Opens the mission dispatch popup -->
+        <button id="dispatch-open" type="button">+ Dispatch Mission</button>
+        </header>
 
-      <!-- Displays system status and live clock -->
-      <div class="header-right">
-        <span class="online-dot"></span>
-        <span>SYSTEM ONLINE</span>
-        <strong id="clock">--:--:--</strong>
-      </div>
-
-      <!-- Opens the mission dispatch popup -->
-      <button id="dispatch-open" type="button">+ Dispatch Mission</button>
-    </header>
-    <main class="page">
-    <section class="kpi-grid">
-        <article class="kpi-card">
-            <span>ROVERS ONLINE</span>
-            <h2 id="online-count">6 / 6</h2>
-            <p>Active rover units</p>
-        </article>
-        <article class="kpi-card">
-            <span>AVERAGE BATTERY</span>
-            <h2 id="battery-level">85%</h2>
-            <p>Overall battery status</p>
-        </article>
-        <article class="kpi-card">
-            <span>OPEN ALERTS</span>
-            <h2 id="open-alerts">0</h2>
-            <p>Active alerts and warnings</p>
-        </article>
-        <article class="kpi-card">
-            <span>DISTANCE TRAVELED</span>
-            <h2 id="distance">12.5 km</h2>
-            <p>Total distance covered</p>
-        </article>
-    </section>
-
-
-    <!-- three more cards, same shape -->
-    </section>
-    <section id="dashboard" class="section-heading">
-  <div>
-    <h2>Fleet Overview</h2>
-    <p>Monitor all campus rover activities.</p>
-  </div>
-  <span class="live-tag">● LIVE MONITORING</span>
+        <!-- ================= MAIN DASHBOARD ================= --> 
+<main class="page"> 
+<!-- ================= KPI CARDS ================= --> 
+<!-- Displays important fleet statistics --> 
+            <section class="kpi-grid"> 
+            <article class="kpi-card"> 
+            <span>ROVERS ONLINE</span> 
+            <h2 id="online-count">6 / 6</h2> 
+            <p>Active rover units</p> 
+            </article> 
+            <article class="kpi-card"> 
+                <span>AVERAGE BATTERY</span> 
+                <h2 id="average-battery">76%</h2> 
+                                <p>Fleet battery level</p> 
+             </article> 
+  
+            <article class="kpi-card"> 
+                <span>OPEN ALERTS</span> 
+                <h2 id="alert-count">0</h2> 
+                <p>Requires attention</p> 
+            </article> 
+  
+            <article class="kpi-card"> 
+                <span>DISTANCE TODAY</span> 
+                <h2 id="distance">13.6 km</h2> 
+                <p>Total simulated distance</p> 
+            </article> 
+  
+        </section> 
+  <!-- part-4================= DASHBOARD HEADING ================= -->
+<section id="dashboard" class="section-heading">
+<div>
+<h2>Fleet Overview</h2>
+<p>Monitor all campus rover activities.</p>
+</div>
+<span class="live-tag">● LIVE MONITORING</span>
 </section>
+        <!-- more sections are added here in later parts --> 
+  <!--part-4-1 ================= FLEET MANAGEMENT ================= -->
+<!-- Displays all rovers in a dynamic table -->
+<section class="panel" id="fleet">
 
-</main>
-    <!-- Connects the external JavaScript file (kept at the end of the body) -->
+<div class="panel-title">
+<div>
+<h2>Fleet Management</h2>
+<p>Campus rover information</p>
+</div>
+<!-- Allows searching rovers by ID or zone -->
+<input type="search" id="rover-search"
+placeholder="Search rover or zone...">
+</div>
+<!-- Scrollable rover information table -->
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Rover ID</th>
+<th>Zone</th>
+<th>Status</th>
+<th>Battery</th>
+<th>Temperature</th>
+<th>Sonar Distance</th>
+<th>Speed</th>
+</tr>
+</thead>
+<!-- JavaScript dynamically inserts rover records here -->
+<tbody id="fleet-body"></tbody>
+</table>
+</div>
+<p class="table-note">
+Select a rover row to view its sensor readings and telemetry history.
+</p>
+</section>
+    </main> 
+<!-- Connects the external JavaScript file (kept at the end of the body) -->
+            <script src="script.js"></script>
 
-    <script src="script.js"></script>
-  </body>
+</body>
 </html>
